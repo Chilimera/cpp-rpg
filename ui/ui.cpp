@@ -7,7 +7,7 @@
 
 void drawPlayerHeader(const Player& player, int width) {
     clearScreen();
-    std::string Label = player.name + " | Hp: " + std::to_string(player.hp) + "/" + std::to_string(player.max_hp) + " | Gold: " + std::to_string(player.gold);
+    std::string Label = player.name + " | Hp: " + std::to_string(player.hp) + "/" + std::to_string(player.max_hp) + " | ATK: " + std::to_string(player.getAttack()) + " | Gold: " + std::to_string(player.gold);
     std::cout << centerString(Label, width) << std::endl;
     separate(width);
 };
@@ -85,9 +85,11 @@ void openInventory(Player& player, int width) {
         for (int i = 0; i < player.inventory.size(); i++) {
             std::string item_act = "";
             if (player.inventory[i].type == ItemType::Potion) { item_act = "[Use]"; }
-            if (player.inventory[i].type == ItemType::Weapon) { item_act = "[Equip]"; }
+            if (player.inventory[i].type == ItemType::Weapon) { item_act = player.inventory[i].isEquipped ? "(Equipped)" : "[Equip]"; }
 
-            std::cout << std::to_string(i + 1) + ". " + item_act + " " + player.inventory[i].name + " (x" + std::to_string(player.inventory[i].quantity) + ") - " + player.inventory[i].description << std::endl;
+            // Item label >> cout
+            std::cout << std::to_string(i + 1) + ". " + item_act + " " + player.inventory[i].name + " (x" + std::to_string(player.inventory[i].quantity) + ") - " + player.inventory[i].description;
+            std::cout << std::endl;
         }
 
         // Empty placeholder

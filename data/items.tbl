@@ -1,0 +1,8 @@
+# Item database
+
+# Weapons
+rusty_sword|Weapon|10|5|Rusty sword|Very old sword..
+iron_sword|Weapon|22|35|Iron sword|Reliable steel blade.
+
+# Potions
+small_health_potion|Potion|30|10|Small heal potion|Newbie's heal. Heals 30hp

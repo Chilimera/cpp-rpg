@@ -49,9 +49,32 @@ std::string Player::useItem(int index) {
         }
     
     case ItemType::Weapon:
-        return "Weapon equipping is not realized yet.";
+        if (inventory[index].isEquipped == true) {
+            inventory[index].isEquipped = false;
+
+            return "Unequipped " + inventory[index].name + ".";
+        } else {
+            for (auto& item : inventory) {
+                if (item.type == ItemType::Weapon) {
+                    item.isEquipped = false;
+                }
+            }
+
+            inventory[index].isEquipped = true;
+            return "Equipped " + inventory[index].name + ".";
+        }
     
     default:
         return "You can't use this item.";
     } 
+}
+
+int Player::getAttack() const {
+    for (const auto& item : inventory) {
+        if (item.type == ItemType::Weapon && item.isEquipped) {
+            return baseAttack + item.value;
+        }
+    }
+    
+    return baseAttack;
 }

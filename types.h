@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <unordered_map>
 
 enum class ItemType {
     Weapon,
@@ -10,12 +11,14 @@ enum class ItemType {
 };
 
 struct Item {
+    std::string id;
     std::string name;
     std::string description;
     ItemType type;
     int value = 0;
     int price = 0;
     int quantity = 1;
+    bool isEquipped = false;
 };
 
 struct Player {
@@ -24,12 +27,14 @@ struct Player {
     int max_hp = 100;
     int gold = 0;
     std::vector<Item> inventory;
+    int baseAttack = 5;
 
     void heal(int amount);
     void takeDamage(int amount);
     bool spendGold(int amount);
     void addItem(const Item& newItem);
     std::string useItem(int index);
+    int getAttack() const;
 };
 
 struct Location {
@@ -64,3 +69,5 @@ struct Options {
         return Action::Invalid;
     };
 };
+
+using ItemDB = std::unordered_map<std::string, Item>;

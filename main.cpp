@@ -4,6 +4,7 @@
 #include "utils/utils.h"
 #include "types.h"
 #include "ui/ui.h"
+#include "utils/storage.h"
 
 int main() {
     // Terminal setting
@@ -32,26 +33,16 @@ int main() {
 
     // ---------- Game start ----------
 
+    // Item db loading
+
+    ItemDB itemDB = loadItems("data/items.tbl");
+
     // Creating the hero
     Player player {"Hero", 70, 100, 20};
 
     //Gift items
-    player.addItem(Item{
-        .name = "Rusty sword",
-        .description = "Very old sword..",
-        .type = ItemType::Weapon,
-        .value = 10,
-        .price = 5,
-        .quantity = 1,
-    });
-    player.addItem(Item{
-        .name = "Small heal potion",
-        .description = "Newbie's heal. Heals 30hp",
-        .type = ItemType::Potion,
-        .value = 30,
-        .price = 10,
-        .quantity = 2,
-    });
+    player.addItem(createItem(itemDB, "rusty_sword"));
+    player.addItem(createItem(itemDB, "small_health_potion", 2));
 
     // Clearing screen
     clearScreen();
