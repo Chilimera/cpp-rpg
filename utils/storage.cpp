@@ -61,3 +61,78 @@ Item createItem(const ItemDB& db, const std::string& id, int quantity) {
         };
      }
 }
+
+bool saveGame(const std::string& filename, const Player& player, int currentlocation) {
+    std::ofstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    file << "# Game save" << "\n";
+    file << player.name << "|" << player.hp << "|"  << player.max_hp << "|"  << player.gold << "|"  << currentlocation << "\n";
+
+    for (const auto& item : player.inventory) {
+        file << item.id << "|" << item.quantity << "|" << (item.isEquipped ? 1 : 0) << "\n";
+    }
+
+    return true;
+}
+
+bool loadGame(const std::string& filename, Player& player, int& currentlocation, const ItemDB& db) {
+    std::ifstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    std::string line;
+
+    std::string name;
+    std::string hpStr;
+    std::string maxHpStr;
+    std::string goldStr;
+    std::string currentlocationStr;
+
+    // Player loading
+    while (std::getline(file, line)) {
+        if (line.empty() || line[0] == '#') { continue; }
+
+        std::stringstream ss(line);
+        std::getline(ss, name, '|');
+        std::getline(ss, hpStr, '|');
+        std::getline(ss, maxHpStr, '|');
+        std::getline(ss, goldStr, '|');
+        std::getline(ss, currentlocationStr);
+
+        player.name = name;
+        player.hp = std::stoi(hpStr);
+        player.max_hp = std::stoi(maxHpStr);
+        player.gold = std::stoi(goldStr);
+        currentlocation = std::stoi(currentlocationStr);
+
+        break;
+    }
+
+    player.inventory.clear();
+
+    std::string id;
+    std::string quantityStr;
+    std::string isEquippedStr;
+
+    while (std::getline(file, line)) {
+        if (line.empty() || line[0] == '#') { continue; }
+
+        std::stringstream ss(line);
+        std::getline(ss, id, '|');
+        std::getline(ss, quantityStr, '|');
+        std::getline(ss, isEquippedStr);
+
+        Item item = createItem(db, id, std::stoi(quantityStr));
+        item.isEquipped = (isEquippedStr == "1");
+
+        player.inventory.push_back(item);
+    }
+
+    return true;
+}

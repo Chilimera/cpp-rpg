@@ -1,0 +1,8 @@
+# Game Save
+# player.name | player.hp | player.max_hp | player.gold | currentlocation
+# item.id | item.quantity | item.isEquipped
+
+Hero|70|100|20|0
+# Inventory
+rusty_sword|1|0
+small_health_potion|2|0

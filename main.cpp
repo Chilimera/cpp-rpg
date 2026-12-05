@@ -31,28 +31,32 @@ int main() {
     int currentlocation = 0;
     int choice;
 
-    // ---------- Game start ----------
-
-    // Item db loading
-
-    ItemDB itemDB = loadItems("data/items.tbl");
+    // ---------- Game loading ----------
 
     // Creating the hero
     Player player {"Hero", 70, 100, 20};
 
-    //Gift items
-    player.addItem(createItem(itemDB, "rusty_sword"));
-    player.addItem(createItem(itemDB, "small_health_potion", 2));
+    // Item db loading
+    ItemDB itemDB = loadItems("data/items.tbl");
 
-    // Clearing screen
-    clearScreen();
+    // Loading save
+    bool isLoaded = loadGame("data/save.sav", player, currentlocation, itemDB);
 
-    // Requesting name
-    std::cout << "Player name > ";
-    std::getline(std::cin, player.name);
+    // Start screen if not loaded savefile
+    if (!isLoaded) {
+        // Clearing screen
+        clearScreen();
+
+        // Loading default savefile
+        loadGame("data/defsave.sav", player, currentlocation, itemDB);
+
+        // Requesting name
+        std::cout << "Player name > ";
+        std::getline(std::cin, player.name);
     
-    if (player.name.empty()) {
-        player.name = "Hero";
+        if (player.name.empty()) {
+            player.name = "Hero";
+        }
     }
 
     // ----------- Main cycle ----------
@@ -70,6 +74,7 @@ int main() {
 
         switch (options.resolve(choice)){
             case Action::Exit:
+                saveGame("data/save.sav", player, currentlocation);
                 return 0;
 
             case Action::Move:
@@ -104,6 +109,4 @@ int main() {
                 break;
         }
     }
-
-    return 0;
 }
